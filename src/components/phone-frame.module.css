@@ -1,0 +1,86 @@
+/* The container is one phone wide. Scale every edge with the device. */
+.body {
+  position: relative;
+  aspect-ratio: 100 / 207;
+  border-radius: 16cqw;
+  padding: 1.25cqw;
+  background: linear-gradient(
+    125deg,
+    #272727 3%, #b9b8b4 14%, #383735 29%, #83827e 60%, #cecac4 82%, #413f3b
+  );
+  box-shadow:
+    0 0 0 0.45cqw #252421,
+    0 2cqw 3cqw #15130e30,
+    2cqw 8cqw 13cqw -3cqw #1b160f52;
+}
+
+.bezel {
+  height: 100%;
+  padding: 2.5cqw;
+  background: #090909;
+  border-radius: 14.75cqw;
+}
+
+.screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12.25cqw;
+}
+
+.buttons,
+.buttons::before,
+.buttons::after {
+  position: absolute;
+  width: 1.1cqw;
+  border-radius: 0.6cqw;
+  background: #44433f;
+}
+
+.buttons {
+  top: 52cqw;
+  left: -1.15cqw;
+  height: 15cqw;
+  box-shadow: 0 19cqw #44433f;
+}
+
+.buttons::before,
+.buttons::after {
+  content: "";
+}
+
+.buttons::before {
+  top: -16cqw;
+  height: 8cqw;
+}
+
+.buttons::after {
+  top: 9cqw;
+  left: 101.2cqw;
+  height: 23cqw;
+}
+
+.status {
+  display: grid;
+  grid-template-columns: 1fr 26cqw 1fr;
+  align-items: center;
+  padding-inline: 9cqw;
+  height: 12cqw;
+  font: 600 3.6cqw/1 Arial, sans-serif;
+}
+
+.camera {
+  height: 7cqw;
+  border-radius: 5cqw;
+  background: radial-gradient(circle at 85% 50%, #202738 0.7cqw, #020202 1.4cqw);
+}
+
+.gesture {
+  align-self: center;
+  width: 32cqw;
+  height: 1.25cqw;
+  margin-block: 1.5cqw 2cqw;
+  border-radius: 1cqw;
+  background: currentColor;
+}
