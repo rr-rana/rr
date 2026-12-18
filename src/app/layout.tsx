@@ -59,6 +59,9 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => (
                 !matchMedia("(prefers-reduced-motion: reduce)").matches &&
                 performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
               document.documentElement.dataset.opening = "";
+              const skip = () => delete document.documentElement.dataset.opening;
+              window.addEventListener("focusin", skip, { once: true });
+              window.addEventListener("hashchange", skip, { once: true });
             }
           `,
         }}

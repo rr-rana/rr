@@ -16,11 +16,6 @@
     animation: show 1.5s;
   }
 
-  :global(body:focus-within) .opening {
-    /* Keep the timeline running so focus changes cannot restart the intro. */
-    visibility: hidden !important;
-  }
-
   .letter {
     animation: rise 0.52s var(--ease-out) backwards;
   }
