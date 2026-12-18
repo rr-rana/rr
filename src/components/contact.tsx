@@ -8,12 +8,10 @@ import { EnquiryForm } from "./enquiry-form";
 
 const Contact = ({ page = false }: { page?: boolean }) => {
   const Heading = page ? "h1" : "h2";
-  const options = projects.map(({ title, slug, screen, app }) => ({
+  const options = projects.map(({ title, slug, service }) => ({
     slug,
     title,
-    type: services[
-      app ? 4 : screen === "finalwish" ? 2 : screen === "arch" ? 0 : 3
-    ][0],
+    type: services[service].title,
   }));
   return (
     <section

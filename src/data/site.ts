@@ -67,43 +67,70 @@ export const roles: {
   },
 ];
 
-export const services = [
-  [
-    "Custom Website Development",
-    "Give visitors a clear path from discovering your business to making an enquiry. I build fast, responsive sites around your content and customers.",
-    "Plan a website",
-  ],
-  [
-    "Full-Stack Web Applications",
-    "Replace scattered spreadsheets and manual steps with one application. I build the interface, APIs and database around your workflow.",
-    "Discuss a web app",
-  ],
-  [
-    "SaaS Development",
-    "Launch a subscription product with onboarding, customer accounts, dashboards, recurring billing and automated reminders.",
-    "Scope a SaaS product",
-  ],
-  [
-    "E-commerce Development",
-    "Help customers find and buy the right product. I build custom stores and Shopify themes with search, delivery rules and payments.",
-    "Plan a store",
-  ],
-  [
-    "Mobile App Development",
-    "Bring your service to iOS and Android with React Native and Expo. I handle the app, API connections and store releases.",
-    "Discuss an app",
-  ],
-  [
-    "API & Third-Party Integrations",
-    "Connect your product to payment providers, sign-in services, messaging tools and analytics so information moves between systems reliably.",
-    "Connect your tools",
-  ],
-  [
-    "Maintenance & Support",
-    "Keep an existing product running smoothly with bug fixes, performance work, updates and new features as your business changes.",
-    "Arrange support",
-  ],
-];
+export const services = {
+  saas: {
+    title: "SaaS Development",
+    description:
+      "I help founders launch a first release and grow it into a subscription product. I build the customer experience from sign-up to renewal, including team accounts, dashboards and recurring billing.",
+    action: "Plan a SaaS product",
+  },
+  crm: {
+    title: "Custom CRM Development",
+    description:
+      "Give your sales team one place to track leads, conversations and deals. I build a CRM around your sales process so everyone can see who owns each lead and when to follow up.",
+    action: "Discuss a CRM",
+  },
+  software: {
+    title: "Custom Business Software",
+    description:
+      "I turn spreadsheet-heavy processes into software your team can use every day. That could mean tracking inventory across locations, routing approvals or managing bookings and invoices in one place.",
+    action: "Discuss your workflow",
+  },
+  ai: {
+    title: "AI Integration",
+    description:
+      "I add AI features to the software your team already uses. A support assistant can draft replies from your help center, and your CRM can summarize calls and suggest follow-ups for your team to review.",
+    action: "Discuss AI integration",
+  },
+  webApp: {
+    title: "Full-Stack Web Applications",
+    description:
+      "I build customer portals and web apps where people can manage accounts, submit requests and track progress. I handle the interface, APIs and database.",
+    action: "Discuss a web app",
+  },
+  integrations: {
+    title: "API & Third-Party Integrations",
+    description:
+      "Connect your product to payment providers, sign-in services, messaging tools and analytics so information moves between systems reliably.",
+    action: "Connect your tools",
+  },
+  ecommerce: {
+    title: "E-commerce Development",
+    description:
+      "Help customers find and buy the right product. I build custom stores and Shopify themes with search, delivery rules and payments.",
+    action: "Plan a store",
+  },
+  mobile: {
+    title: "Mobile App Development",
+    description:
+      "Bring your service to iOS and Android with React Native and Expo. I handle the app, API connections and store releases.",
+    action: "Discuss an app",
+  },
+  website: {
+    title: "Custom Website Development",
+    description:
+      "Give visitors a clear path from discovering your business to making an enquiry. I build fast, responsive sites around your content and customers.",
+    action: "Plan a website",
+  },
+  support: {
+    title: "Maintenance & Support",
+    description:
+      "Keep an existing product running smoothly with bug fixes, performance work, updates and new features as your business changes.",
+    action: "Arrange support",
+  },
+};
+
+export type ServiceKey = keyof typeof services;
 
 export const processSteps = [
   [
@@ -154,7 +181,7 @@ export const benefits = [
 export const faqs = [
   [
     "What types of projects do you work on?",
-    "I build business websites, SaaS platforms, e-commerce stores, internal tools and mobile applications. I also help teams improve existing products or connect them to other services.",
+    "I focus on SaaS platforms, custom CRMs and business software for tasks like booking, reporting and order management. I also build web and mobile apps, e-commerce stores and websites.",
   ],
   [
     "Do you work with international clients?",

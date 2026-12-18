@@ -1,7 +1,7 @@
 import { services } from "./site";
 
 export const projectTypes = [
-  ...services.map(([name]) => name),
+  ...Object.values(services).map(({ title }) => title),
   "Remote opportunity",
   "Other",
 ];

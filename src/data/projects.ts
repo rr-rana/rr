@@ -1,5 +1,8 @@
+import type { ServiceKey } from "./site";
+
 export interface Project {
   slug: string;
+  service: ServiceKey;
   title: string;
   category: string;
   url: string;
@@ -19,6 +22,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "everlili-final-wish",
+    service: "saas",
     title: "EverLili Final Wish",
     category: "SaaS · Digital legacy planning",
     url: "https://finalwish.everlili.com/",
@@ -59,6 +63,7 @@ export const projects: Project[] = [
   },
   {
     slug: "alinemart",
+    service: "ecommerce",
     title: "AlineMart",
     category: "E-commerce · Web platform",
     url: "https://www.alinemart.com/",
@@ -97,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     slug: "everlili",
+    service: "ecommerce",
     title: "EverLili",
     category: "Shopify · E-commerce",
     url: "https://everlili.com/",
@@ -125,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: "alinemart-mobile",
+    service: "mobile",
     title: "AlineMart Mobile App",
     category: "Mobile · E-commerce",
     url: "https://apps.apple.com/us/app/alinemart/id6809417388",
@@ -154,6 +161,7 @@ export const projects: Project[] = [
   },
   {
     slug: "everlili-final-wish-mobile",
+    service: "mobile",
     title: "EverLili Final Wish Mobile App",
     category: "Mobile · SaaS",
     url: "https://apps.apple.com/us/app/everlili-fw/id6827724317",
@@ -183,6 +191,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aline-arch-lab",
+    service: "website",
     title: "Aline Arch Lab",
     category: "Architecture · Corporate website",
     url: "https://alinearchlab.com/",

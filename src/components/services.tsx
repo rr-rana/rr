@@ -2,9 +2,12 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   AppWindow,
+  ContactRound,
   PanelsTopLeft,
+  LayoutDashboard,
   ArrowUpRight,
   Blocks,
+  BrainCircuit,
   Smartphone,
   ShoppingBag,
   Workflow,
@@ -14,21 +17,27 @@ import {
 } from "lucide-react";
 import {
   services,
+  type ServiceKey,
   processSteps,
   benefits,
   faqs,
   testimonials,
 } from "@/data/site";
 
-const icons = [
-  PanelsTopLeft,
-  AppWindow,
-  Blocks,
-  ShoppingBag,
-  Smartphone,
-  Workflow,
-  Wrench,
-];
+const icons = {
+  saas: Blocks,
+  crm: ContactRound,
+  software: LayoutDashboard,
+  ai: BrainCircuit,
+  webApp: AppWindow,
+  integrations: Workflow,
+  ecommerce: ShoppingBag,
+  mobile: Smartphone,
+  website: PanelsTopLeft,
+  support: Wrench,
+};
+
+const serviceKeys = Object.keys(services) as ServiceKey[];
 
 const Services = ({ full = false }: { full?: boolean }) => (
   <section className={"section " + (full ? "pt-0 border-none" : "bg-wash")}>
@@ -45,8 +54,9 @@ const Services = ({ full = false }: { full?: boolean }) => (
         )}
       </div>
       <div>
-        {services.map(([title, description, action], i) => {
-          const Icon = icons[i] || Blocks;
+        {serviceKeys.map((key, i) => {
+          const { title, description, action } = services[key];
+          const Icon = icons[key];
           const content = (
             <div className="ml-10 mt-3 max-w-xl">
               <p className="text-subtle leading-relaxed">{description}</p>
