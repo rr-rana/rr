@@ -23,6 +23,7 @@ export const navigation = [
   ["About", "/about"],
   ["Projects", "/projects"],
   ["Services", "/services"],
+  ["Pricing", "/#pricing"],
   ["Experience", "/#experience"],
   ["Contact", "/contact"],
 ];

@@ -9,6 +9,7 @@ import {
   FAQ,
 } from "@/components/services";
 import { Contact } from "@/components/contact";
+import { Pricing } from "@/components/pricing";
 const Home = () => (
   <>
     <Hero />
@@ -20,6 +21,7 @@ const Home = () => (
     <Expertise />
     <Benefits />
     <Process />
+    <Pricing />
     <Testimonials />
     <FAQ />
     <Contact />

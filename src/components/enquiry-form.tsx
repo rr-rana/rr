@@ -11,6 +11,7 @@ import {
   enquiryText,
 } from "@/data/enquiry";
 import { profile } from "@/data/site";
+import { packageOptions } from "@/data/pricing";
 
 const control =
   "block w-full bg-paper rounded-lg border border-ink/20 p-3.5 mt-2 font-normal text-base tracking-normal focus:border-ink placeholder:text-subtle/85";
@@ -50,6 +51,9 @@ const EnquiryForm = ({
   const project = projects.find((p) => p.slug === params.get("project"));
   const service =
     project?.type || projectTypes.find((s) => s === params.get("service"));
+  const selectedPackage = packageOptions.find(
+    (option) => option.id === params.get("package"),
+  );
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const [draft, setDraft] = useState("");
@@ -119,7 +123,7 @@ const EnquiryForm = ({
         setError("");
       }}
       className="grid gap-6 sm:grid-cols-2 text-sm font-medium"
-      key={project?.slug || service}
+      key={`${project?.slug || service || ""}:${selectedPackage?.id || ""}`}
     >
       <label>
         Full name
@@ -161,7 +165,32 @@ const EnquiryForm = ({
         initial={service}
       />
       <Select label="Estimated budget (USD)" name="budget" options={budgets} />
-      <Select label="Expected timeline" name="timeline" options={timelines} />
+      <Select label="Preferred timeline" name="timeline" options={timelines} />
+      <label className="sm:col-span-2">
+        Package <span className="font-normal text-subtle">(optional)</span>
+        <select
+          name="package"
+          className={control}
+          defaultValue={selectedPackage?.id || ""}
+        >
+          <option value="">No package selected</option>
+          {packageOptions.map(({ id, label }) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="sm:col-span-2">
+        Required features <span className="font-normal text-subtle">(optional)</span>
+        <textarea
+          className={control}
+          name="features"
+          maxLength={2000}
+          rows={3}
+          placeholder="List the features, integrations, or improvements you need."
+        />
+      </label>
       <label className="sm:col-span-2">
         Project description
         <textarea

@@ -17,6 +17,7 @@ const toggleTheme = () => {
 const Header = () => {
   const [open, setOpen] = useState(false);
   const [inExperience, setInExperience] = useState(false);
+  const [inPricing, setInPricing] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const path = usePathname();
   useEffect(() => {
@@ -26,6 +27,17 @@ const Header = () => {
     const observer = new IntersectionObserver(
       ([entry]) => setInExperience(entry.intersectionRatio >= 0.25),
       { threshold: 0.25 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [path]);
+  useEffect(() => {
+    if (path !== "/") return;
+    const section = document.getElementById("pricing");
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInPricing(entry.isIntersecting),
+      { rootMargin: "-85px 0px -40px 0px" },
     );
     observer.observe(section);
     return () => observer.disconnect();
@@ -61,20 +73,24 @@ const Header = () => {
           aria-label="Main"
           className={
             (open ? "flex" : "hidden") +
-            " absolute inset-x-0 top-full max-lg:max-h-[calc(100dvh-70px)] max-lg:overflow-y-auto flex-col bg-paper border-b px-[5%] py-5 shadow-lg lg:static lg:flex lg:flex-row lg:p-0 lg:shadow-none lg:border-0 lg:gap-[clamp(1.4rem,2.6vw,2.7rem)]"
+            " absolute inset-x-0 top-full max-lg:max-h-[calc(100dvh-70px)] max-lg:overflow-y-auto flex-col bg-paper border-b px-[5%] py-5 shadow-lg lg:static lg:flex lg:flex-row lg:p-0 lg:shadow-none lg:border-0 lg:gap-4 xl:gap-[clamp(1.4rem,2.6vw,2.7rem)]"
           }
         >
           {navigation.map(([label, href]) => {
             const active =
-              path === "/" && inExperience
-                ? href === "/#experience"
-                : path === href ||
-                  (href === "/projects" && path.startsWith("/projects/"));
+              path === "/" && inPricing
+                ? href === "/#pricing"
+                : path === "/" && inExperience
+                  ? href === "/#experience"
+                  : path === href ||
+                    (href === "/projects" && path.startsWith("/projects/"));
             return (
               <Link
                 key={label}
                 href={href}
-                aria-current={active ? "page" : undefined}
+                aria-current={
+                  active ? (href.includes("#") ? "location" : "page") : undefined
+                }
                 className={
                   "relative py-3 text-[15px] tracking-tight font-medium hover:text-link " +
                   (active

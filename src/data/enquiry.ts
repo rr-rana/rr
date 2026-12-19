@@ -1,4 +1,5 @@
 import { services } from "./site";
+import { packageOptions } from "./pricing";
 
 export const projectTypes = [
   ...Object.values(services).map(({ title }) => title),
@@ -30,6 +31,8 @@ export const fields = [
   "type",
   "budget",
   "timeline",
+  "package",
+  "features",
   "description",
 ] as const;
 export type Enquiry = Record<(typeof fields)[number], string>;
@@ -64,6 +67,10 @@ export const validate = (data: Enquiry) => {
     return "Choose a project type, budget and timeline.";
   if (data.description.length < 10 || data.description.length > 4000)
     return "Describe your project in 10 to 4,000 characters.";
+  if (data.package && !packageOptions.some(({ id }) => id === data.package))
+    return "Choose a listed package or request a custom quote.";
+  if (data.features.length > 2000)
+    return "Keep your required features within 2,000 characters.";
 };
 
 export const enquiryText = (e: Enquiry) =>
@@ -72,8 +79,12 @@ export const enquiryText = (e: Enquiry) =>
     "Email: " + e.email,
     "Company: " + (e.company || "—"),
     "Project: " + e.type,
+    ...(e.package
+      ? ["Package: " + packageOptions.find(({ id }) => id === e.package)?.label]
+      : []),
     "Budget: " + e.budget,
     "Timeline: " + e.timeline,
+    ...(e.features ? ["", "Required features:", e.features] : []),
     "",
     e.description,
   ].join("\n");
