@@ -221,13 +221,3 @@ export const faqs = [
     "Send a short description of your idea, who it’s for and any deadline or budget you have in mind. I’ll follow up with questions and a suggested next step.",
   ],
 ];
-
-export const testimonials: {
-  name: string;
-  photo: string;
-  company: string;
-  country: string;
-  review: string;
-  rating: number;
-  verification: string;
-}[] = [];

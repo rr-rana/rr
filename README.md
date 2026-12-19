@@ -31,7 +31,8 @@ Set both Resend variables before building to enable direct sending. Without them
 
 ## Editing
 
-- `src/data/site.ts` holds contact links, availability, navigation, employment, services, FAQ, process and reviews. Add a `dates` string to each role once confirmed. An empty testimonials list hides the section.
+- `src/data/site.ts` holds contact links, availability, navigation, employment, services, FAQ and process. Add a `dates` string to each role once confirmed.
+- `src/data/testimonials.ts` holds client reviews, ratings and project details. Featured reviews appear first with expandable full text; an empty list hides the section.
 - `src/data/projects.ts` holds case studies, live links and related assets. The slug generates the route and sitemap entry. Add matching preview files to `public/work`, including a 1200 × 630 share image named `<slug>-share.jpg`.
 - `src/data/enquiry.ts` defines the budget and timeline choices and shared validation. `src/data/expertise.ts` groups the technologies.
 - `src/data/pricing.ts` holds packages, prices, features, delivery times, additional services, and pricing copy. Package links preselect the contact form and include the selection in the enquiry email.

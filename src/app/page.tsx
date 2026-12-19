@@ -5,11 +5,11 @@ import {
   Services,
   Benefits,
   Process,
-  Testimonials,
   FAQ,
 } from "@/components/services";
 import { Contact } from "@/components/contact";
 import { Pricing } from "@/components/pricing";
+import { Testimonials } from "@/components/testimonials";
 const Home = () => (
   <>
     <Hero />

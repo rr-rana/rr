@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import {
   AppWindow,
   ContactRound,
@@ -13,7 +12,6 @@ import {
   Workflow,
   Wrench,
   Plus,
-  Star,
 } from "lucide-react";
 import {
   services,
@@ -21,7 +19,6 @@ import {
   processSteps,
   benefits,
   faqs,
-  testimonials,
 } from "@/data/site";
 
 const icons = {
@@ -180,39 +177,6 @@ const FAQ = () => (
   </section>
 );
 
-const Testimonials = () =>
-  testimonials.length ? (
-    <section className="section wrap">
-      <p className="eyebrow">Client reviews</p>
-      {testimonials.map((t) => (
-        <figure key={t.verification} className="py-10">
-          <blockquote className="text-3xl tracking-tight max-w-4xl mb-6">
-            “{t.review}”
-          </blockquote>
-          <figcaption className="flex flex-wrap gap-4 items-center">
-            <Image
-              src={t.photo}
-              alt=""
-              width={48}
-              height={48}
-              className="rounded-full"
-            />
-            <div>
-              <strong>{t.name}</strong>
-              <p>
-                {t.company} · {t.country}
-              </p>
-            </div>
-            <a href={t.verification} className="inline-link">
-              <Star size={17} />
-              {t.rating}/5 on Upwork <ArrowUpRight size={17} />
-            </a>
-          </figcaption>
-        </figure>
-      ))}
-    </section>
-  ) : null;
-
 const Invite = () => (
   <section className="section bg-wash">
     <div className="wrap flex justify-between gap-8 flex-wrap items-center">
@@ -225,4 +189,4 @@ const Invite = () => (
     </div>
   </section>
 );
-export { Services, Benefits, Process, FAQ, Testimonials, Invite };
+export { Services, Benefits, Process, FAQ, Invite };
